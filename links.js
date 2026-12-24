@@ -33,7 +33,7 @@ window.LINKS = [
     catatan: '',
   },
   {
-    nama: 'Kelas AI',
+    nama: 'Modul AI Researcher',
     url: 'https://jhordideamarall.github.io/mesin-yang-belajar/',
     kalimat: 'Belajar cara AI bekerja lewat cerita toko kue.',
     catatan: '',
@@ -46,8 +46,8 @@ window.LINKS = [
   },
   {
     nama: 'WhatsApp',
-    url: '',
+    url: 'https://wa.me/6282281872174',
     kalimat: 'Punya proyek? Langsung chat saya.',
-    catatan: 'Segera',
+    catatan: '',
   },
 ];
