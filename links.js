@@ -1,0 +1,53 @@
+/*
+  ISI LINK DI SINI
+  nama     tulisan besar di daftar
+  url      alamat tujuan. Kosongkan ('') kalau belum ada, barisnya tidak bisa diklik.
+  kalimat  subtitle yang muncul di fotomu
+  catatan  tulisan kecil di kanan saat url kosong, misalnya 'Segera'
+
+  Urutan di sini sama dengan urutan di halaman. Baris boleh ditambah, dihapus, atau ditukar.
+*/
+window.LINKS = [
+  {
+    nama: 'YouTube',
+    url: 'https://www.youtube.com/@Deamarall',
+    kalimat: 'Saya bahas teknologi dan bisnis.',
+    catatan: '',
+  },
+  {
+    nama: 'Instagram',
+    url: 'https://www.instagram.com/deamarall_',
+    kalimat: 'Saya di Instagram: @deamarall_',
+    catatan: '',
+  },
+  {
+    nama: 'YouTube Experiment',
+    url: '',
+    kalimat: 'Urban Lore, dokumenter misteri sejarah berbahasa Inggris.',
+    catatan: 'Segera',
+  },
+  {
+    nama: 'Socialbrand 1980',
+    url: 'https://www.socialbrand1980.com',
+    kalimat: 'Agensi saya: strategi, konten, iklan, sampai web.',
+    catatan: '',
+  },
+  {
+    nama: 'Kelas AI',
+    url: 'https://jhordideamarall.github.io/mesin-yang-belajar/',
+    kalimat: 'Belajar cara AI bekerja lewat cerita toko kue.',
+    catatan: '',
+  },
+  {
+    nama: 'MiraChat',
+    url: '',
+    kalimat: 'Chat WhatsApp bisnis, dibantu AI.',
+    catatan: '2027',
+  },
+  {
+    nama: 'WhatsApp',
+    url: '',
+    kalimat: 'Punya proyek? Langsung chat saya.',
+    catatan: 'Segera',
+  },
+];
