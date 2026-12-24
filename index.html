@@ -11,28 +11,41 @@
 <meta property="og:url" content="https://jhordideamarall.github.io/">
 <meta property="og:title" content="Jhordi Deamarall">
 <meta property="og:description" content="AI Researcher Magang.">
-<meta property="og:image" content="https://jhordideamarall.github.io/assets/og.jpg?v=5">
+<meta property="og:image" content="https://jhordideamarall.github.io/assets/og.jpg?v=6">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
-<link rel="preload" href="assets/foto.webp" as="image">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="preload" href="assets/jhordi.webp" as="image">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
-<main class="card">
-  <img class="photo" src="assets/foto.webp" width="933" height="1166" alt="Potret Jhordi Deamarall">
-  <header class="intro">
+<main class="page">
+
+  <section class="stage" aria-label="Jhordi Deamarall">
     <h1 class="name"><span>Jhordi</span> <span>Deamarall</span></h1>
+    <div class="band" aria-hidden="true"></div>
+    <img class="figure" src="assets/jhordi.webp" width="927" height="1162" alt="Potret Jhordi Deamarall">
+    <p class="caption" id="caption" aria-hidden="true"></p>
+  </section>
+
+  <section class="desk" aria-label="Daftar link">
     <p class="tagline">AI Researcher Magang</p>
-  </header>
-  <ul class="links" id="links" aria-label="Daftar link"></ul>
-  <noscript><p>Aktifkan JavaScript untuk melihat daftar link.</p></noscript>
+    <ul class="links" id="links"></ul>
+    <noscript><p class="tagline">Aktifkan JavaScript untuk melihat daftar link.</p></noscript>
+  </section>
+
+  <div class="bar" aria-hidden="true"></div>
+
+  <button class="toggle" id="toggle" type="button" aria-label="Jeda gerakan">
+    <svg class="i-pause" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg>
+    <svg class="i-play" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg>
+  </button>
 </main>
 <script>
   /* Daftar link selalu diambil yang terbaru, bukan salinan lama di browser. */
-  ['links.js?t=' + Date.now(), 'app.js?v=5'].forEach((src) => {
+  ['links.js?t=' + Date.now(), 'app.js?v=6'].forEach((src) => {
     const script = document.createElement('script');
     script.src = src;
     script.async = false;

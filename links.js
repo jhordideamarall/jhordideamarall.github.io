@@ -2,7 +2,7 @@
   ISI LINK DI SINI
   nama     tulisan besar di daftar
   url      alamat tujuan. Kosongkan ('') kalau belum ada, barisnya tidak bisa diklik.
-  kalimat  penjelasan singkat di samping nama
+  kalimat  subtitle yang muncul di fotomu
   catatan  tulisan kecil di kanan saat url kosong, misalnya 'Segera'
 
   Urutan di sini sama dengan urutan di halaman. Baris boleh ditambah, dihapus, atau ditukar.
