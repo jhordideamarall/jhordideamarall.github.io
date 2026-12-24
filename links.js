@@ -2,7 +2,7 @@
   ISI LINK DI SINI
   nama     tulisan besar di daftar
   url      alamat tujuan. Kosongkan ('') kalau belum ada, barisnya tidak bisa diklik.
-  kalimat  subtitle yang muncul di fotomu
+  kalimat  penjelasan singkat di samping nama
   catatan  tulisan kecil di kanan saat url kosong, misalnya 'Segera'
 
   Urutan di sini sama dengan urutan di halaman. Baris boleh ditambah, dihapus, atau ditukar.
@@ -41,7 +41,7 @@ window.LINKS = [
   {
     nama: 'WhatsApp',
     url: 'https://wa.me/6282281872174',
-    kalimat: 'Punya proyek? Langsung chat saya.',
+    kalimat: 'Kontak aja kalo ada yang perlu dibantu.',
     catatan: '',
   },
 ];
