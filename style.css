@@ -17,7 +17,7 @@
   --edge: 20px;
   --row: 54px;
   --i: 0;
-  --n: 7;
+  --n: 6;
   /* Sisa tinggi layar setelah tagline dan semua baris link */
   --stage-h: max(105vw, min(112vw, calc(100dvh - 54px - var(--n) * var(--row))));
 }

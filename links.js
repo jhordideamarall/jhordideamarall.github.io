@@ -22,14 +22,8 @@ window.LINKS = [
   },
   {
     nama: 'YouTube Experiment',
-    url: '',
+    url: 'https://www.youtube.com/@urbanloree',
     kalimat: 'Urban Lore, dokumenter misteri sejarah berbahasa Inggris.',
-    catatan: 'Segera',
-  },
-  {
-    nama: 'Socialbrand 1980',
-    url: 'https://www.socialbrand1980.com',
-    kalimat: 'Agensi saya: strategi, konten, iklan, sampai web.',
     catatan: '',
   },
   {
