@@ -16,10 +16,13 @@
   --ease: cubic-bezier(.16, 1, .3, 1);
   --i: 0;
   --n: 6;
+  --n2: 3;
+  --col: 0;
+  --line: 0;
 
   /* Semua ukuran diturunkan dari ruang layar yang benar-benar tersedia (svh = saat bilah alamat HP tampil),
      jadi perbandingan foto, nama, dan daftar tetap sama di perangkat apa pun.
-     --p  lebar foto. Panel abu selalu selebar foto, sehingga foto utuh dan tidak pernah terpotong.
+     --p  lebar foto. Latar abu selalu penuh dari tepi ke tepi dan foto utuh di tengahnya.
      1.2535 = tinggi foto dibagi lebarnya, .17 = jarak puncak rambut dari tepi atas foto. */
   --vh: 100vh;
   --w: 100vw;
@@ -43,13 +46,14 @@
   --name-end: calc(var(--name-top) + var(--name) * .82);
   --tag: max(36px, var(--vh) * .05);
 
-  /* Foto memakai sisa tinggi setelah daftar. Selebar layar bila muat, kalau tidak mengecil ke 84% atau kurang
-     supaya tidak menyisakan garis putih tipis di tepi. */
-  --left: calc(var(--vh) - var(--foot) - var(--tag) - var(--n) * max(var(--tap), var(--vh) * .06));
+  /* Foto memakai sisa tinggi setelah daftar, paling lebar selebar layar. */
+  --lines: var(--n);
+  --slim: .06;
+  --left: calc(var(--vh) - var(--foot) - var(--tag) - var(--lines) * max(var(--tap), var(--vh) * var(--slim)));
   --fit: min(var(--left) / 1.2535, (var(--left) - var(--name-end)) / 1.0835);
-  --p: max(min(var(--w) * .5625, 180px), min(var(--fit), var(--w) - clamp(0px, (var(--w) - var(--fit)) * 999, var(--w) * .16)));
+  --p: max(min(var(--w) * .5625, 180px), min(var(--fit), var(--w)));
   --stage-h: calc(var(--p) * 1.2535 + max(0px, var(--name-end) - var(--p) * .17));
-  --row-raw: clamp(var(--tap), (var(--vh) - var(--foot) - var(--tag) - var(--stage-h)) / var(--n), max(var(--tap), var(--vh) * .09));
+  --row-raw: clamp(var(--tap), (var(--vh) - var(--foot) - var(--tag) - var(--stage-h)) / var(--lines), max(var(--tap), var(--vh) * .09));
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -79,7 +83,7 @@ body {
 .stage {
   position: relative;
   height: var(--stage-h);
-  background: linear-gradient(var(--gray) 0 0) left / var(--p) 100% no-repeat var(--white);
+  background: var(--gray);
 }
 
 .name {
@@ -99,10 +103,14 @@ body {
 .figure {
   position: absolute;
   z-index: 2;
-  left: 0;
+  left: calc((100% - var(--p)) / 2);
   bottom: 0;
   width: var(--p);
   height: auto;
+  /* Bila foto lebih sempit dari layar, ujung lengan melebur ke latar. Saat selebar layar nilainya 0. */
+  --soft: min(var(--p) * .1, (var(--w) - var(--p)) * .5);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 var(--soft), #000 calc(100% - var(--soft)), transparent);
+  mask: linear-gradient(90deg, transparent, #000 var(--soft), #000 calc(100% - var(--soft)), transparent);
 }
 
 /* Di HP, bar di belakang foto turun seirama dengan penanda di daftar. */
@@ -121,7 +129,7 @@ body {
 .caption {
   position: absolute;
   z-index: 3;
-  left: calc(var(--p) / 2);
+  left: 50%;
   bottom: calc(var(--p) * .05);
   width: max-content;
   max-width: min(var(--p) * .92, 19em);
@@ -235,30 +243,29 @@ body {
 
 :focus-visible { outline: 3px solid var(--green-deep); outline-offset: -6px; }
 
-/* Tegak tapi pendek (HP kecil, tablet, layar lipat): tagline pindah ke samping foto, tingginya dipakai foto */
+/* Tegak tapi tidak cukup tinggi untuk satu kolom (HP di dalam browser, tablet): daftar jadi dua kolom,
+   supaya foto tetap selebar mungkin */
 
-@media (min-aspect-ratio: 16/25) {
-  :root { --tag: 0px; --gap: calc(var(--w) * .03); }
+@media (min-aspect-ratio: 49/100) {
+  :root { --lines: var(--n2); --half: calc(var(--w) / 2); --slim: .044; --tag: max(36px, var(--vh) * .036); }
 
-  .tagline {
-    position: absolute;
-    z-index: 2;
-    left: calc(var(--p) + var(--gap));
-    right: var(--gap);
-    bottom: calc(var(--foot) + var(--n) * var(--row) + var(--p) * .05);
-    display: block;
-    min-height: 0;
-    padding: 0;
-    font-size: max(13px, min(var(--w) * .041, (var(--w) - var(--p) - 2 * var(--gap)) / 6.9));
-    line-height: 1.2;
+  .links { display: grid; grid-template-columns: 1fr 1fr; }
+
+  .link {
+    padding: 0 calc(var(--edge) * .6) 0 var(--edge);
+    font-size: min(var(--row) * .54, (var(--half) - var(--edge) * 1.6) / 9.5);
+    font-stretch: 88%;
+    letter-spacing: -.02em;
   }
 
-  .desk { justify-content: flex-end; }
+  .links li:nth-child(even) .link { padding: 0 var(--edge) 0 calc(var(--edge) * .6); }
+
+  .bar { right: 50%; transform: translate(calc(var(--col) * 100%), calc((var(--n2) - 1 - var(--line)) * -100%)); }
 }
 
 /* Mendatar (HP miring, laptop, monitor, TV): foto di kiri setinggi layar, bar hijau memanjang sampai ke belakangnya */
 
-@media (min-aspect-ratio: 11/10) and (min-width: 460px) {
+@media (min-aspect-ratio: 19/20) and (min-width: 460px) {
   :root {
     --h: max(var(--vh), (var(--n) + 1) * var(--tap));
     /* 71% tinggi layar membuat nama pas di atas foto dan rambut hanya menyentuh tepi bawahnya */
@@ -277,6 +284,7 @@ body {
 
   .page { display: grid; grid-template-columns: var(--p) 1fr; height: var(--h); min-height: 0; }
   .stage { height: auto; }
+  .figure { left: 0; -webkit-mask: none; mask: none; }
   .band { display: none; }
 
   .name {
@@ -297,16 +305,22 @@ body {
   }
 
   .tagline {
-    position: static;
+    display: block;
+    min-height: 0;
+    line-height: 1.2;
     padding: var(--tag-top) calc(var(--edge) + var(--tap)) 0 var(--edge);
     font-size: var(--tag-size);
     letter-spacing: -.015em;
   }
 
-  .desk { justify-content: space-between; }
+  .links { display: block; }
+  .bar { right: 0; transform: translateY(calc((var(--n) - 1 - var(--i)) * -100%)); }
 
-  .link {
-    padding-right: var(--end);
+  .link,
+  .links li:nth-child(even) .link {
+    padding: 0 var(--end) 0 var(--edge);
+    font-stretch: 104%;
+    letter-spacing: -.03em;
     font-size: min(var(--row) * .47, (var(--w) - var(--p) - 2 * var(--edge)) / 11.2);
   }
 }
