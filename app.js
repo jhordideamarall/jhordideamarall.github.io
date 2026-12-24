@@ -12,6 +12,8 @@
   const toggle = document.getElementById('toggle');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
+  const wave = window.createWave?.(document.getElementById('wave'), document.querySelector('.frame'));
+
   let active = -1;
   let paused = calm.matches;
   let held = false;
@@ -42,7 +44,6 @@
   const rows = items.map(buildRow);
   list.replaceChildren(...rows.map(({ row }) => row));
   root.style.setProperty('--n', items.length);
-  root.style.setProperty('--n2', Math.ceil(items.length / 2));
 
   const say = (line) => {
     const words = (line || '').split(' ').filter(Boolean).map((word) => {
@@ -65,10 +66,9 @@
     if (index === active) return;
     active = index;
     root.style.setProperty('--i', index);
-    root.style.setProperty('--col', index % 2);
-    root.style.setProperty('--line', Math.floor(index / 2));
     rows.forEach(({ link }, i) => link.classList.toggle('is-active', i === index));
     say(items[index].kalimat);
+    wave?.point(rows[index].link, index, items.length);
   };
 
   const schedule = (delay) => {
@@ -103,6 +103,7 @@
   const syncToggle = () => {
     toggle.classList.toggle('is-paused', paused);
     toggle.setAttribute('aria-label', paused ? 'Putar gerakan' : 'Jeda gerakan');
+    wave?.setPlaying(!paused);
   };
   toggle.addEventListener('click', () => {
     paused = !paused;

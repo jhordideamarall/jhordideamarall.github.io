@@ -11,29 +11,29 @@
 <meta property="og:url" content="https://jhordideamarall.github.io/">
 <meta property="og:title" content="Jhordi Deamarall">
 <meta property="og:description" content="AI Researcher Magang.">
-<meta property="og:image" content="https://jhordideamarall.github.io/assets/og.jpg?v=6">
+<meta property="og:image" content="https://jhordideamarall.github.io/assets/og.jpg?v=9">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" href="assets/jhordi.webp" as="image">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <main class="page">
 
   <section class="stage" aria-label="Jhordi Deamarall">
     <h1 class="name"><span>Jhordi</span> <span>Deamarall</span></h1>
-    <div class="band" aria-hidden="true"></div>
-    <img class="figure" src="assets/jhordi.webp" width="927" height="1162" alt="Potret Jhordi Deamarall">
+    <p class="tagline">AI Researcher Magang</p>
+    <canvas class="wave" id="wave" aria-hidden="true"></canvas>
+    <div class="frame"><img src="assets/jhordi.webp" width="927" height="1162" alt="Potret Jhordi Deamarall"></div>
     <p class="caption" id="caption" aria-hidden="true"></p>
   </section>
 
   <section class="desk" aria-label="Daftar link">
-    <p class="tagline">AI Researcher Magang</p>
     <ul class="links" id="links"></ul>
-    <noscript><p class="tagline">Aktifkan JavaScript untuk melihat daftar link.</p></noscript>
+    <noscript><p>Aktifkan JavaScript untuk melihat daftar link.</p></noscript>
   </section>
 
   <div class="bar" aria-hidden="true"></div>
@@ -45,7 +45,7 @@
 </main>
 <script>
   /* Daftar link selalu diambil yang terbaru, bukan salinan lama di browser. */
-  ['links.js?t=' + Date.now(), 'app.js?v=8'].forEach((src) => {
+  ['links.js?t=' + Date.now(), 'wave.js?v=9', 'app.js?v=9'].forEach((src) => {
     const script = document.createElement('script');
     script.src = src;
     script.async = false;
