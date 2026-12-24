@@ -34,7 +34,7 @@ window.LINKS = [
   },
   {
     nama: 'Modul AI Researcher',
-    url: 'https://jhordideamarall.github.io/mesin-yang-belajar/',
+    url: 'https://jhordideamarall.github.io/modul-ai-researcher/',
     kalimat: 'Belajar cara AI bekerja lewat cerita toko kue.',
     catatan: '',
   },
