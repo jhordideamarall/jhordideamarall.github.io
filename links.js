@@ -33,6 +33,12 @@ window.LINKS = [
     catatan: '',
   },
   {
+    nama: 'Cutroom',
+    url: 'https://jhordideamarall.github.io/cutroom/',
+    kalimat: 'Hapus latar foto dan video gratis, tanpa login.',
+    catatan: '',
+  },
+  {
     nama: 'MiraChat',
     url: '',
     kalimat: 'Chat WhatsApp bisnis, dibantu AI.',
