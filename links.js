@@ -21,6 +21,12 @@ window.LINKS = [
     catatan: '',
   },
   {
+    nama: 'Skill Cinematic 3D',
+    url: 'https://github.com/jhordideamarall/cinematic-3d-deamarall',
+    kalimat: 'Bikin video 3D sinematik dari kode, gratis.',
+    catatan: '',
+  },
+  {
     nama: 'YouTube Experiment',
     url: 'https://www.youtube.com/@urbanloree',
     kalimat: 'Urban Lore, dokumenter misteri sejarah berbahasa Inggris.',

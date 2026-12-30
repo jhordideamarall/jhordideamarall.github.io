@@ -39,7 +39,8 @@
   --tag-top: calc(var(--name-top) + var(--name) * .95 + var(--w) * .008);
   --tag-left: var(--edge);
   --head: calc(var(--tag-top) + var(--tag-size) * 1.2);
-  --row-raw: max(var(--tap), min(var(--vh) * .076, var(--w) * .2));
+  /* Daftar paling banyak 53% tinggi layar, supaya foto tidak mengecil saat link bertambah */
+  --row-raw: max(var(--tap), min(var(--vh) * .076, var(--w) * .2, var(--vh) * .532 / var(--n)));
   --stage-h: max(var(--vh) - var(--foot) - var(--n) * var(--row), var(--head) + 164px);
   --room: calc(var(--stage-h) - var(--head));
   --d: min(var(--w) * .66, (var(--room) - 56px) / 1.26, var(--room) / 1.47);
